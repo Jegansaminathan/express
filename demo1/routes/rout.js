@@ -1,0 +1,10 @@
+let express=require("express")
+const { reg, login, acces, addp, disp, upd, del } = require("../controller/democon")
+let rt= new express.Router()
+rt.post("/reg",reg)
+rt.post("/login",login)
+rt.post("/addp/:token",acces,addp)
+rt.get("/disp/:token",acces,disp)
+rt.post("/upd/:token",acces,upd)
+rt.get("/del/:token/:pid",acces,del)
+module.exports=rt
